@@ -926,7 +926,7 @@ db $03, $FE, $07, $02, $F7, $40, $00, $00
 ; End of table
 db $FF
 
-menu_header: %text("KSS Practice Hack ★ 06/02/2026","スパデラ れんしゅう　ハック    ★ ０６/０２/２０２６")
+menu_header: %text("KSS Practice Hack ★ 06/02/2026","スパデラ れんしゅう ハック    ★ ０６/０２/２０２６")
 
 option_noop:
   RTS
@@ -1308,8 +1308,8 @@ menu_about:
 menu_autoboot:
   dw text_autoboot, $0003, menu_main
   db bank(text)
-  dw text_autoboot_off, .autoboot_code
-  dw text_autoboot_on, .autoboot_code
+  dw text_off, .autoboot_code
+  dw text_on, .autoboot_code
   dw text_back, back_one
   .autoboot_code:
     LDA !custom_menu_cursor
@@ -1327,57 +1327,54 @@ text:
   .on: %text("On", "オン")
 
   .about: %text("Credits", "クレジット")
-  .sa1adjustment:  %text("SA-1 Adjustment", "SA-1　ちょうせい")
+  .sa1adjustment:  %text("SA-1 Adjustment", "SA-1 ちょうせい")
 
-  .autoboot: %text("Skip Title Screen", "タイトルがめん　を　とばす")
-    ..off: %text("Off", "とばない")
-    ..on: %text("On", "とばす")
-
-  .main:     %text("Main Menu", "マイン　メンユー")
+  .autoboot: %text("Skip Title Screen", "タイトルがめんを とばす")
+  .main:     %text("Main Menu", "メインメニュー")
   .color:    %text("Kirby Color", "カービィの いろ")
-  .language: %lang_swap_text("にほんご　メニュー", "English menu")
+  .language: %lang_swap_text("にほんご メニュー", "English menu")
 
   .spring:  %text("Spring Breeze", "はるかぜと ともに")
-  .dyna:    %text("Dyna Blade", "ダィナブレィド")
-  .gourmet: %text("Gourmet Race", "グルメ レース")
-  .gco:     %text("Great Cave Offensive", "どうくつ だいさくせん")
+  .dyna:    %text("Dyna Blade", "ダイナブレイド")
+  .gourmet: %text("Gourmet Race", "グルメレース")
+  .gco:     %text("Great Cave Offensive", "どうくつだいさくせん")
   .romk:    %text("Revenge of Meta Knight", "メタナイトの ぎゃくしゅう")
   .mww:     %text("Milky Way Wishes", "ぎんがに ねがいを")
 
   .nova:    %text("Nova","ノヴァ")
   .marx:    %text("Marx","マルク")
-  .whale:   %text("Fatty Whale","ファッティ ホエール")
-  .crystal: %text("Crystal Area", "すいしょうの　はたけ")
-  .windows: %text("Battle Windows","バトル ウィンドウズ")
-  .tower:   %text("Old Tower","こだいの　とう")
-  .garden:  %text("Garden","しんぴの　らくえん")
+  .whale:   %text("Fatty Whale","ファッティホエール")
+  .crystal: %text("Crystal Area", "すいしょうの はたけ")
+  .windows: %text("Battle Windows","バトルウィンドウズ")
+  .tower:   %text("Old Tower","こだいの とう")
+  .garden:  %text("Garden","しんぴの らくえん")
   .whambam: %text("Wham Bam", "ワムバムロック")
 
   .whispy:  %text("Whispy", "ウィスピー")
-  .combo:   %text("Combo Cannon","にれん しゅほう")
+  .combo:   %text("Combo Cannon","にれんしゅほう")
   .reactor: %text("Reactor","リアクター")
   .meta:    %text("Meta Knight","メタナイト")
 
   .ghameleo: %text("Ghameleo Arm", "ガメレオアーム")
   .lobster: %text("Heavy Lobster", "ヘビーロブスター")
 
-  .warp:    %text("Warp Menu", "ワープ　メニュー")
-    ..dynafight: %text("Dyna Boss","ダィナブレィドと　たたかう")
+  .warp:    %text("Warp Menu", "ワープメニュー")
+    ..dynafight: %text("Dyna Boss","ダイナブレイド ボスせん")
 
-  .mww_abilities: %text("MWW Abilities", "ぎんが　コピーのうりょく")
-    ..opt1: %text("Use Save Data", "セーブ　とおり")
+  .mww_abilities: %text("MWW Abilities", "ぎんが コピーのうりょく")
+    ..opt1: %text("Use Save Data", "セーブデータを つかう")
     ..opt2: %text("Any%", "ANY%")
     ..opt3: %text("Any% (Plasma)", "ANY% （プラズマ）")
     ..opt4: %en_jp_text("100%")
 
-  .audio: %text("Audio Settings", "オーディオ　せってい")
+  .audio: %text("Audio Settings", "オーディオ せってい")
     ..opt1: %text("Stereo", "ステレオ")
     ..opt2: %text("Mono", "モノラル")
-    ..opt3: %text("No Music", "おんがく　なし")
+    ..opt3: %text("No Music", "おんがく なし")
 
   .colors
-    ..opt1:  %text("Default", "おまかせ　（スタンダード）")
-    ..opt2:  %text("Pink (Always)", "ピンク　（いつも）")
+    ..opt1:  %text("Default", "デフォルト")
+    ..opt2:  %text("Pink (Always)", "ピンク （つねに）")
     ..opt3:  %text("Red", "レッド")
     ..opt4:  %text("Yellow", "イエロー")
     ..opt5:  %text("Light blue", "ソーダ")
@@ -1387,7 +1384,7 @@ text:
     ..opt9:  %text("Brown", "チョコレート")
     ..opta:  %text("Chalk", "モノトーン")
   
-  .noflash: %text("Boss Screen Flashing", "ボスを　たおすときの　てんめつ")
+  .noflash: %text("Boss Screen Flashing", "ボスを たおすときの てんめつ")
 
 org $02FC30
 
@@ -1412,7 +1409,7 @@ text3:
   .back: %text("Back", "もどる")
   .off: %text("Off", "オフ")
 
-  .sa1adjustment: %text("SA-1 Adjustment", "SA-1　ちょうせい")
+  .sa1adjustment: %text("SA-1 Adjustment", "SA-1 ちょうせい")
   ..1: %en_jp_text("+$0BC0")
   ..2: %en_jp_text("+$0E10")
   ..3: %en_jp_text("+$1060")
