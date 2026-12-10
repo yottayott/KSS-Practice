@@ -52,6 +52,8 @@ init:
   LDA !autoboot_corkboard
   BEQ .skip_save_load
   REP #$20
+  LDA #$BDDD
+  STA !RNG
   LDY #$00
   JSL $00EBE8
 
