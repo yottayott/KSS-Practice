@@ -49,8 +49,9 @@ init:
   STA !game_mode
 
   ; load in file 1 save data if we're autobooting to corkboard
+  LDA !autoboot_corkboard
   BEQ .skip_save_load
-  LDX #$00
+  REP #$20
   LDY #$00
   JSL $00EBE8
 

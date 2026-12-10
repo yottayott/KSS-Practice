@@ -24,6 +24,7 @@ save_state:
     REP #$20
     TSC                     ; Transfer stack pointer
     STA !temp_stack_pointer_location
+    PHB
 
     .mvn_instructions:
         REP #$20
@@ -66,8 +67,7 @@ save_state:
         LDA #$1FFF
         MVN $40,$40 
 
-        LDA #$0000          ; Reset
-        MVN $00,$00
+        PLB             ; Reset data bank
 
         .dma_instructions:
         SEP #$20
@@ -198,8 +198,11 @@ restore_state:
         LDA #$2FFF
         MVN $7F,$40
 
-        LDA #$0000          ; Reset
-        MVN $00,$00
+        SEP #$20            ; Reset data bank
+        LDA #$00
+        PHA
+        PLB
+        REP #$20
 
         LDA #$FFFF
         STA $3000           ; Set first two bytes in SA-1 to $FFFF so pause menu doesn't glitch out (don't ask why)

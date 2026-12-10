@@ -212,7 +212,7 @@
 !assign_ability_data        = $029C71
 !assign_helper_data         = $029D2F
 !finalize_cutscene          = $00CF98
-!erase_file                 = $00ECD0
+!erase_file                 = $00EDB8
 !load_music                 = $00CF98
 !update_tileset             = $0087CB
 !update_tileset_kirby_pos   = $0085EA
