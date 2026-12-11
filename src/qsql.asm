@@ -25,6 +25,8 @@ save_state:
     TSC                     ; Transfer stack pointer
     STA !temp_stack_pointer_location
     PHB
+    LDA !sa1_stack_pointer
+    STA !sa1_stack_pointer_state
 
     .mvn_instructions:
         REP #$20
@@ -110,6 +112,7 @@ restore_state:
     REP #$20
     LDA !temp_stack_pointer_location                 ; Restore stack pointer
     TCS
+    STA !sa1_stack_pointer_restore      ; Set restore flag (SA-1 restores stack pointer in wait loop)
 
     .restore_music
         SEP #$20

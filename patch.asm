@@ -33,6 +33,7 @@ incsrc "src/subroutines.asm"
 incsrc "src/room_reload.asm"
 incsrc "src/nmi.asm"
 incsrc "src/qsql.asm"
+incsrc "src/sa1_wait.asm"
 incsrc "src/mute_toggle.asm"
 
 ; make sure we don't overflow

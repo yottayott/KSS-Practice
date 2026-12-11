@@ -175,6 +175,9 @@
 !toggle_screen_flash        = $40FFD0
 !sa1_adjustment             = $40FFD2
 !custom_menu_level_table    = $66       ; called as $3766 in menu code
+!sa1_stack_pointer          = $40FFAA
+!sa1_stack_pointer_state    = $40FFAC
+!sa1_stack_pointer_restore  = $40FFAE
 
 ; for saving certain values on room reload 
 !room_reload_storage                = $40FF40

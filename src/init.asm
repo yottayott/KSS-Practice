@@ -11,6 +11,7 @@ init:
   LDA #$0000
   STA !custom_menu_enabled
   STA !is_warping
+  STA !sa1_stack_pointer_restore
 
   ; set custom colors to zero if they are in an invalid range
   LDA !toggle_custom_colors
