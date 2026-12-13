@@ -178,6 +178,8 @@
 !sa1_stack_pointer          = $40FFAA
 !sa1_stack_pointer_state    = $40FFAC
 !sa1_stack_pointer_restore  = $40FFAE
+!rng_tiles                  = $40FFB0   ; $40FFB0-$40FFB6
+!rng_previous               = $40FFB8
 
 ; for saving certain values on room reload 
 !room_reload_storage                = $40FF40

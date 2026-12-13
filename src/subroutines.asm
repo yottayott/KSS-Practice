@@ -39,12 +39,17 @@ display_triple_digit_integer:
     .break:
         RTL
 
-; Code responsible for displaying RNG1 and RNG2 as triple digit numbers
-display_rng:
-    SEP #$20
+; Calculate HUD tiles for RNG1 and RNG2 as triple digit numbers
+calculate_rng_tiles:
+    ; Check if RNG changed
+    LDA !RNG
+    CMP !rng_previous
+    BEQ .end
+    STA !rng_previous
+    SEP #$30
 
     ; RNG 1
-    LDY #$FFFF
+    LDY #$FF
     SEC
 
     ; hundreds digit
@@ -54,10 +59,10 @@ display_rng:
     ADC #$64
     PHA         ; temporarily store calculated number in stack for calculating the rest
     TYA
-    ADC #$B5    
-    STA $7E0000-3,X
+    ADC #$B5
+    STA !rng_tiles
     PLA         ; pull the number back to calculate tens and ones digit
-    LDY #$FFFF 
+    LDY #$FF
     SEC 
 
     ; tens digit and ones digit
@@ -65,14 +70,14 @@ display_rng:
     SBC #$0A 
     BCS -
     ADC #$C0
-    STA $7E0000-1,X 
+    STA !rng_tiles+2
     TYA
     ADC #$B5
-    STA $7E0000-2,X
+    STA !rng_tiles+1
 
     ; RNG 2
     XBA
-    LDY #$FFFF
+    LDY #$FF
     SEC
 
     ; hundreds digit
@@ -82,10 +87,10 @@ display_rng:
     ADC #$64
     PHA         ; temporarily store calculated number in stack for calculating the rest
     TYA
-    ADC #$B5    
-    STA $7E0000+1,X
+    ADC #$B5
+    STA !rng_tiles+4
     PLA         ; pull the number back to calculate tens and ones digit
-    LDY #$FFFF 
+    LDY #$FF
     SEC 
 
     ; tens digit and ones digit
@@ -93,18 +98,18 @@ display_rng:
     SBC #$0A 
     BCS -
     ADC #$C0
-    STA $7E0000+3,X 
+    STA !rng_tiles+6
     TYA
     ADC #$B5
-    STA $7E0000+2,X
+    STA !rng_tiles+5
 
     ; Set tile in between both numbers as blank 
     LDA #$FF
-    STA $7E0000,X
+    STA !rng_tiles+3
+    REP #$30
 
-    INC $00AF
-    REP #$20
-    RTL
+    .end:
+        RTS
 
 ; game reset long jump in bank $00
 check_reset:

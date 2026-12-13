@@ -18,6 +18,8 @@ sa1_wait_for_snes:
     TSC
     STA !sa1_stack_pointer      ; Save current SA-1 stack pointer
 
+    JSR calculate_rng_tiles     ; Calculate RNG tiles while SNES waits for NMI
+
     .resume_wait:
 
         STZ $300A
