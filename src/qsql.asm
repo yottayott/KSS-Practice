@@ -135,7 +135,6 @@ restore_state:
         LDA !is_shooting    ; if in nova shmup, ignore this completely
         BNE .merge
 
-        ; BUG : Reloading a different helper in Fatty Whale boss fight locks the game
         LDA !helper_ability_from_savestate
         BEQ .merge
         CMP #$FF    ; if there wasn't a helper in the last state don't do anything
@@ -145,6 +144,7 @@ restore_state:
         BEQ .merge
 
         REP #$30
+        AND #$00FF  ; if upper byte of A isn't cleared, game locks in Fatty Whale fight (maybe)
         LDX #$0004
         LDY #$0004
         JSL !assign_helper_data
