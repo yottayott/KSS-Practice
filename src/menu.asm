@@ -104,7 +104,7 @@ open_custom_menu:
   ; open main menu
   LDA #menu_main
   STA !custom_menu_pointer
-  LDA #$0000
+  LDA !custom_menu_main_cursor
   STA !custom_menu_cursor
 
   ; play sfx
@@ -162,6 +162,15 @@ custom_menu:
     ; if it's 0000, exit the menu
     BNE ++
       JMP exit_menu
+    ++
+
+    ; if it's main menu, restore cursor position
+    CMP #menu_main
+    BNE ++
+      STA !custom_menu_pointer
+      LDA !custom_menu_main_cursor
+      STA !custom_menu_cursor
+      JMP custom_menu
     ++
 
     ; set menu
@@ -253,6 +262,12 @@ update_cursor:
     LDA #$0000
   ++
   STA !custom_menu_cursor
+  +
+  LDA !custom_menu_pointer
+  CMP #menu_main
+  BNE +
+    LDA !custom_menu_cursor
+    STA !custom_menu_main_cursor
   +
   RTS
 
@@ -933,6 +948,12 @@ option_noop:
 
 set_menu_and_cursor:
   STA !custom_menu_pointer
+  CMP #menu_main
+  BNE +
+    LDA !custom_menu_main_cursor
+    STA !custom_menu_cursor
+    RTS
+  +
   LDA #$0000
   STA !custom_menu_cursor
   RTS

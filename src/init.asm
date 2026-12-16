@@ -13,6 +13,14 @@ init:
   STA !is_warping
   STA !sa1_stack_pointer_restore
 
+  ; set main menu cursor to zero if it is an invalid range
+  LDA !custom_menu_main_cursor
+  CMP #$0009
+  BCC +
+  LDA #$0000
+  STA !custom_menu_main_cursor
+  +
+
   ; set custom colors to zero if they are in an invalid range
   LDA !toggle_custom_colors
   CMP #$000A

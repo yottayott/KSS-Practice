@@ -174,6 +174,7 @@
 !autoboot_corkboard         = $40FFCE
 !toggle_screen_flash        = $40FFD0
 !sa1_adjustment             = $40FFD2
+!custom_menu_main_cursor    = $40FFD4
 !custom_menu_level_table    = $66       ; called as $3766 in menu code
 !sa1_stack_pointer          = $40FFAA
 !sa1_stack_pointer_state    = $40FFAC
