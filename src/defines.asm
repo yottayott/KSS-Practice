@@ -24,6 +24,7 @@
 !current_sfx_long           = $0033CB
 !volume                     = $33CC
 !stereo_mono                = $33CD
+!stereo_mono_savedata       = $7F01
 
 ; menus and various selectable items
 !selected_file              = $6D56
@@ -175,6 +176,8 @@
 !toggle_screen_flash        = $40FFD0
 !sa1_adjustment             = $40FFD2
 !custom_menu_main_cursor    = $40FFD4
+!sa1_adjustment_menu        = $40FFD6
+!audio_setting              = $40FFD8
 !custom_menu_level_table    = $66       ; called as $3766 in menu code
 !sa1_stack_pointer          = $40FFAA
 !sa1_stack_pointer_state    = $40FFAC

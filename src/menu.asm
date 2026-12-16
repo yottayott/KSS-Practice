@@ -7,7 +7,9 @@ struct MenuOffsets $000000
   .Title: skip 2
   .ChoiceCount: skip 2
   .UpMenu: skip 2
+  .SettingAddress: skip 2
   .TextBank: skip 1
+  .SettingBank: skip 1
 endstruct
 
 struct Choices extends MenuOffsets
@@ -21,6 +23,7 @@ endstruct
 !menu_mirror = $7FF000
 
 !cursor_sprite = $00E8
+!select_sprite = $00ED
 
 !dp_menu = $41
 !dp_scratch = $45
@@ -399,6 +402,48 @@ draw_screen:
   LDA #!cursor_sprite
   STA [!dp_scratch]
 
+  ; draw selected mark
+  ; set 24bit setting address
+  LDY.w #MenuOffsets.SettingAddress
+  LDA [!dp_menu],Y
+  CMP #$FFFF
+  BEQ +
+
+    STA !dp_scratch
+    SEP #$20
+    LDY.w #MenuOffsets.SettingBank
+    LDA [!dp_menu],Y
+    STA !dp_scratch+2
+    REP #$20
+
+    ; load setting value to A
+    LDA [!dp_scratch]
+    AND #$00FF
+    LDY.w #MenuOffsets.ChoiceCount
+    CMP [!dp_menu],Y
+    BCS ++
+      ; setting value * 128 + $0144 + menu_mirror
+      ASL A
+      ASL A
+      ASL A
+      ASL A
+      ASL A
+      ASL A
+      ASL A
+
+      CLC
+      ADC #$0144
+      ADC #!menu_mirror
+      STA !dp_scratch
+      SEP #$20
+      LDA.b #bank(!menu_mirror)
+      STA !dp_scratch+2
+      REP #$20
+
+      LDA #!select_sprite
+      STA [!dp_scratch]
+    ++
+  +
   RTL
 
 
@@ -972,8 +1017,8 @@ back_one:
 
 
 menu_main:
-  dw text_main, $0009, $0000
-  db bank(text)
+  dw text_main, $0009, $0000, $FFFF
+  db bank(text), $FF
   dw text_warp, .opt1_code
   dw text_mww_abilities, .opt2_code
   dw text_color, .opt3_code
@@ -1022,8 +1067,8 @@ menu_main:
     RTS
 
 menu_warp:
-  dw text_warp, $0005, menu_main
-  db bank(text)
+  dw text_warp, $0005, menu_main, $FFFF
+  db bank(text), $FF
 ;  dw text_spring, .opt1_code
   dw text_dyna, .opt2_code
 ;  dw text_gourmet, .opt3_code
@@ -1069,13 +1114,13 @@ menu_warp:
     RTS
 
 menu_warp_spring:
-  dw text_spring, $0001, menu_warp
-  db bank(text)
+  dw text_spring, $0001, menu_warp, $FFFF
+  db bank(text), $FF
   dw text_back, back_one
 
 menu_warp_dyna:
-  dw text_dyna, $0002, menu_warp
-  db bank(text)
+  dw text_dyna, $0002, menu_warp, $FFFF
+  db bank(text), $FF
   dw text_warp_dynafight, .opt1_code
   dw text_back, back_one
   .opt1_code:
@@ -1084,13 +1129,13 @@ menu_warp_dyna:
     RTS
 
 menu_warp_gourmet:
-  dw text_gourmet, $0001, menu_warp
-  db bank(text)
+  dw text_gourmet, $0001, menu_warp, $FFFF
+  db bank(text), $FF
   dw text_back, back_one
 
 menu_warp_gco:
-  dw text_gco, $0007, menu_warp
-  db bank(text)
+  dw text_gco, $0007, menu_warp, $FFFF
+  db bank(text), $FF
   dw text_whale, .opt1_code
   dw text_crystal, .opt2_code
   dw text_windows, .opt3_code
@@ -1124,8 +1169,8 @@ menu_warp_gco:
     RTS
 
 menu_warp_romk:
-  dw text_romk, $0005, menu_warp
-  db bank(text)
+  dw text_romk, $0005, menu_warp, $FFFF
+  db bank(text), $FF
   dw text_whispy, .opt1_code
   dw text_combo, .opt2_code
   dw text_reactor, .opt3_code
@@ -1149,8 +1194,8 @@ menu_warp_romk:
     RTS
 
 menu_warp_mww:
-  dw text_mww, $0008, menu_warp
-  db bank(text)
+  dw text_mww, $0008, menu_warp, $FFFF
+  db bank(text), $FF
   dw text_ghameleo, .opt1_code
   dw text_lobster, .opt2_code
   dw text_whambam, .opt3_code
@@ -1189,8 +1234,8 @@ menu_warp_mww:
     RTS
 
 menu_mww_abilities:
-  dw text_mww_abilities, $0005, menu_main
-  db bank(text)
+  dw text_mww_abilities, $0005, menu_main, !mww_ability_route
+  db bank(text), bank(!mww_ability_route)
   dw text_mww_abilities_opt1, .setmwwability_code
   dw text_mww_abilities_opt2, .setmwwability_code
   dw text_mww_abilities_opt3, .setmwwability_code
@@ -1210,8 +1255,8 @@ menu_mww_abilities:
     RTS
 
 menu_colors:
-  dw text_color, $000B, menu_main
-  db bank(text)
+  dw text_color, $000B, menu_main, !toggle_custom_colors
+  db bank(text), bank(!toggle_custom_colors)
   dw text_colors_opt1, .setcolor_code
   dw text_colors_opt2, .setcolor_code
   dw text_colors_opt3, .setcolor_code
@@ -1237,8 +1282,8 @@ menu_colors:
     RTS
 
 menu_audio:
-  dw text_audio, $0004, menu_main
-  db bank(text)
+  dw text_audio, $0004, menu_main, !audio_setting
+  db bank(text), bank(!audio_setting)
   dw text_audio_opt1, .stereomono_code
   dw text_audio_opt2, .stereomono_code
   dw text_audio_opt3, .audiooff_code
@@ -1246,20 +1291,23 @@ menu_audio:
   .stereomono_code:
     SEP #$20
     LDA !custom_menu_cursor
+    STA !audio_setting
     JSR stereo_mono
     LDA #menu_main
     JSR set_menu_and_cursor
     RTS
   .audiooff_code:
     SEP #$20
+    LDA !custom_menu_cursor
+    STA !audio_setting
     JSR turn_on_mute
     LDA #menu_main
     JSR set_menu_and_cursor
     RTS
 
 menu_noflash:
-  dw text_noflash, $0003, menu_main
-  db bank(text)
+  dw text_noflash, $0003, menu_main, !toggle_screen_flash
+  db bank(text), bank(!toggle_screen_flash)
   dw text_on, .noflash_code
   dw text_off, .noflash_code
   dw text_back, back_one
@@ -1271,8 +1319,8 @@ menu_noflash:
     RTS
 
 menu_sa1adjustment:
-  dw text3_sa1adjustment, $000C, menu_main
-  db bank(text3)
+  dw text3_sa1adjustment, $000C, menu_main, !sa1_adjustment_menu
+  db bank(text3), bank(!sa1_adjustment_menu)
   dw text3_off, .sa1_code
   dw text3_sa1adjustment_1, .sa1_code
   dw text3_sa1adjustment_2, .sa1_code
@@ -1287,6 +1335,7 @@ menu_sa1adjustment:
   dw text3_back, back_one
   .sa1_code
     LDA !custom_menu_cursor
+    STA !sa1_adjustment_menu
     ASL
     STA !sa1_adjustment
 
@@ -1295,8 +1344,8 @@ menu_sa1adjustment:
     RTS
 
 menu_about:
-  dw text2_about_1, $000A, menu_main
-  db bank(text2)
+  dw text2_about_1, $000A, menu_main, $FFFF
+  db bank(text2), $FF
   dw text2_about_2, option_noop
   dw text2_about_3, .aero_sound
   dw text2_about_4, option_noop
@@ -1327,8 +1376,8 @@ menu_about:
   ;  RTS
 
 menu_autoboot:
-  dw text_autoboot, $0003, menu_main
-  db bank(text)
+  dw text_autoboot, $0003, menu_main, !autoboot_corkboard
+  db bank(text), bank(!autoboot_corkboard)
   dw text_off, .autoboot_code
   dw text_on, .autoboot_code
   dw text_back, back_one

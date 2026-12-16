@@ -30,21 +30,47 @@ init:
   +
 
   ; set mww ability route to zero if it is in an invalid range
-  SEP #$20
+  SEP #$30
   LDA !mww_ability_route
   CMP #$04
   BCC +
   STZ !mww_ability_route
   + 
-  REP #$20
+
+  ; set audio setting for menu display (0=stereo, 1=mono, 2=no music)
+  LDA #$02
+  LDX !mute_toggle
+  CPX #$01
+  BEQ +
+    DEC A
+    LDX !stereo_mono_savedata
+    CPX #$01
+    BEQ ++
+      DEC A
+    ++
+  +
+  STA !audio_setting
+  REP #$30
+
+  ; set screen flash to zero if it is in an invalid range (for menu display)
+  LDA !toggle_screen_flash
+  CMP #$0002
+  BCC +
+  LDA #$0000
+  STA !toggle_screen_flash
+  +
 
   ; set sa-1 adjustment to zero if it is in an invalid range
   LDA !sa1_adjustment
   CMP #$0013
   BCC +
   LDA #$0000
-  STA !sa1_adjustment
   +
+  AND #$FFFE
+  STA !sa1_adjustment
+  ; halve it for menu display
+  LSR A
+  STA !sa1_adjustment_menu
 
   ; decide whether to boot into original title screen or corkboard
   LDA !autoboot_corkboard
